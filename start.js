@@ -1,5 +1,8 @@
-const { spawn } = require('child_process');
+import { spawn } from 'child_process';
+
 const port = process.env.PORT || 3000;
+
+console.log(`Starting server on port ${port}...`);
 
 const serve = spawn('npx', ['serve', '-s', 'dist', '-l', port.toString()], {
   stdio: 'inherit',
@@ -12,6 +15,6 @@ serve.on('error', (err) => {
 });
 
 serve.on('exit', (code) => {
-  process.exit(code);
+  process.exit(code || 0);
 });
 
