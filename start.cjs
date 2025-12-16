@@ -1,12 +1,28 @@
-const { spawn } = require('child_process');
+const { exec } = require('child_process');
+const fs = require('fs');
+const path = require('path');
 
 const port = process.env.PORT || 3000;
 
-console.log(`Starting server on port ${port}...`);
+// Check if dist directory exists
+if (!fs.existsSync(path.join(__dirname, 'dist'))) {
+  console.error('ERROR: dist directory not found! Make sure build completed successfully.');
+  process.exit(1);
+}
 
-const serve = spawn('npx', ['serve', '-s', 'dist', '-l', port.toString()], {
-  stdio: 'inherit',
-  shell: true
+console.log(`Starting server on port ${port}...`);
+console.log(`Serving files from: ${path.join(__dirname, 'dist')}`);
+
+const serve = exec(`npx serve -s dist -l ${port}`, {
+  env: { ...process.env, PORT: port.toString() }
+});
+
+serve.stdout.on('data', (data) => {
+  console.log(data.toString());
+});
+
+serve.stderr.on('data', (data) => {
+  console.error(data.toString());
 });
 
 serve.on('error', (err) => {
@@ -15,6 +31,7 @@ serve.on('error', (err) => {
 });
 
 serve.on('exit', (code) => {
+  console.log(`Server exited with code ${code}`);
   process.exit(code || 0);
 });
 

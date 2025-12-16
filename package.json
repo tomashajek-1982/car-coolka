@@ -6,7 +6,7 @@
       "dev": "vite",
       "build": "tsc && vite build",
       "preview": "vite preview",
-      "start": "PORT=${PORT:-3000} npx serve -s dist -l $PORT"
+      "start": "node start.cjs"
     },
     "dependencies": {
       "react": "^18.2.0",
